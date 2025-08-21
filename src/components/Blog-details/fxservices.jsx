@@ -46,7 +46,6 @@ const BlogDetails = ({ theme }) => {
                       <h6>- Spot trades, forwards and market orders.</h6>
                       <h6>- 0% deposits on forwards.</h6>
                       <h6>- Free payments.</h6>
-                      <h6>- Access to multi-currency bank accounts.</h6>
                       <h6>- Your own dedicated trader who understands your business.</h6>
                       <p>We will also help you time your trades better, enabling you to save even more then just on the exchange rate.</p>
 
