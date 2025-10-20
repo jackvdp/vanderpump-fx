@@ -17,7 +17,7 @@ const Footer = ({ hideBGCOLOR }) => {
                 <li>
                   <span className="icon pe-7s-map-marker"></span>
                   <div className="cont">
-                    <h6>Officeal Address</h6>
+                    <h6>Official Address</h6>
                     <p>3rd Floor City Reach,</p>
                     <p>5 Greenwich View Place,</p>
                     <p>London, E14 9NN</p>
@@ -77,9 +77,6 @@ const Disclaimer = () => {
     <div className={styles.myDiv} style={{ paddingTop: '100px', opacity: 0.5, textAlign: "center" }}>
       <p>
       Vanderpump FX has meticulously chosen top-notch fintech and foreign exchange partners to ensure our clients receive regulated services and products of the highest quality:
-      </p>
-      <p>
-      Vanderpump FX Limited’s Payment and Foreign Currency Exchange Services are provided by Ebury Partners UK Limited. Vanderpump FX Limited is partnered with Ebury Partners UK Limited as a Programme Manager. Ebury Partners UK Limited is authorised and regulated by the Financial Conduct Authority as an Electronic Money Institution (Financial Services Register No. 900797). Ebury Partners UK Ltd is registered with the Information Commissioner’s Office, with registration number: ZA345828.
       </p>
       <p>
       Payment Services are provided by Equals Connect Limited, registered in England and Wales (registered no. 07131446). Registered Office: Vintners’ Place, 68 Upper Thames St, London, EC4V 3BJ. Equals Connect Limited are authorised by the Financial Conduct Authority to provide payment services (FRN: 671508).
