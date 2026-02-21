@@ -84,9 +84,6 @@ const Disclaimer = () => {
       <p>
       All testimonials, reviews, opinions or case studies presented on our website may not be indicative of all customers.
       </p>
-      <p>
-      Vanderpump FX Limited is a company registered in England and Wales (number 13485907). Foreign exchange services are provided by ALT21 Limited which is authorised and regulated by the Financial Conduct Authority (firm reference number 783837) and is a company registered in England and Wales (number 10723112). The registered address is 45 Eagle Street, London WC1R 4FS, United Kingdom.
-      </p>
     </div>
   )
 
