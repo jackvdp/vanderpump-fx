@@ -117,5 +117,6 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .words.is-waiting .word > span { transform: none; }
+  /* Starting positions are in the HTML, so CSS has to switch them off. */
   [data-reveal], [data-scroll] { transform: none !important; opacity: 1 !important; }
 }

@@ -1,6 +1,6 @@
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Icon from "./icons";
 import RateChart from "./RateChart";
 import { ease, spring } from "./motion";
@@ -17,37 +17,19 @@ export default function RateTabs() {
   const [active, setActive] = useState(0);
   const id = useId();
   const tab = tabs[active];
-  const track = useRef(null);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-
-  // The track is only taller than the chart where CSS pins it, so its height
-  // tells us whether scrolling is in charge.
-  const isPinned = () => track.current && track.current.offsetHeight > track.current.firstElementChild.offsetHeight + 100;
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (isPinned()) setActive(Math.min(tabs.length - 1, Math.max(0, Math.floor(p * tabs.length))));
-  });
-
-  const choose = (i) => {
-    if (!isPinned()) return setActive(i);
-    const top = track.current.getBoundingClientRect().top + window.scrollY;
-    const length = track.current.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (length * (i + 0.5)) / tabs.length, behavior: "smooth" });
-  };
   const onKeyDown = (e) => {
     const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!move) return;
     e.preventDefault();
     const next = (active + move + tabs.length) % tabs.length;
-    choose(next);
-    document.getElementById(`${id}-tab-${next}`)?.focus({ preventScroll: true });
+    setActive(next);
+    document.getElementById(`${id}-tab-${next}`)?.focus();
   };
   return (
-    <div className="rate-scroll" ref={track}>
     <div className="rate-tabs">
       <div className="rate-list" role="tablist" aria-label="When do you want to exchange?" onKeyDown={onKeyDown}>
         {tabs.map((t, i) => (
-          <button key={t.mode} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={i === active} aria-controls={`${id}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => choose(i)}>
+          <button key={t.mode} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={i === active} aria-controls={`${id}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}>
             {i === active && <motion.span layoutId={`${id}-pill`} className="rate-pill" style={{ borderRadius: 20 }} transition={spring} />}
             <span>{t.name}</span>
           </button>
@@ -64,7 +46,6 @@ export default function RateTabs() {
         </AnimatePresence>
       </div>
       <p className="fine">For illustration only. This isn’t market data or a forecast.</p>
-    </div>
     </div>
   );
 }

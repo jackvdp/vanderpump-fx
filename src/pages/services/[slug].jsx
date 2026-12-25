@@ -30,7 +30,7 @@ export default function Service({ slug }) {
         <div className="section-head"><Words text="How it helps" /></div>
         <ul className={`points count-${service.points.length}`}>
           {service.points.map(([title, text], i) => (
-            <Block as="li" key={title} lag={i % 3}><h3>{title}</h3><p>{text}</p></Block>
+            <Block as="li" key={title} delay={i * 0.08}><h3>{title}</h3><p>{text}</p></Block>
           ))}
         </ul>
       </section>
@@ -45,7 +45,7 @@ export default function Service({ slug }) {
           </ul>
         </div>
         {service.note && (
-          <Block className="note tone-blush" from="right"><h2>Before you decide</h2><p>{service.note}</p></Block>
+          <Block className="note tone-blush"><h2>Before you decide</h2><p>{service.note}</p></Block>
         )}
       </section>
 

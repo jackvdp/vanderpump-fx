@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { animate, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 export const ease = [0.2, 0.8, 0.2, 1];
 export const spring = { type: "spring", stiffness: 170, damping: 24 };
@@ -34,28 +34,20 @@ export function Reveal({ as = "div", delay = 0, y = 32, children, ...rest }) {
   );
 }
 
-// Scroll position of `ref` between two points, lightly smoothed so blocks
-// glide instead of tracking the wheel exactly. Anything it moves needs a
-// `data-scroll` attribute: base.css uses that to hold it still for visitors
-// who ask for reduced motion, and _document.js does when there is no script.
-export function useSmoothScroll(ref, offset) {
-  const { scrollYProgress } = useScroll({ target: ref, offset });
-  return useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.35 });
-}
-
-// A colour block driven by the scroll: it travels up, grows and settles as it
-// comes into view, and plays backwards on the way out. A higher `lag` starts
-// further away, so blocks in a row arrive one after another. `from` slides it
-// in from a side ("left" or "right").
-export function Block({ as = "div", lag = 0, from, children, className = "", ...rest }) {
+// A colour block that grows out of its own bottom edge.
+export function Block({ as = "div", delay = 0, children, className = "", ...rest }) {
   const Tag = motion[as];
-  const ref = useRef(null);
-  const progress = useSmoothScroll(ref, ["start end", "start 0.62"]);
-  const y = useTransform(progress, [0, 1], [90 + lag * 60, 0]);
-  const x = useTransform(progress, [0, 1], [from === "left" ? -140 : from === "right" ? 140 : 0, 0]);
-  const scale = useTransform(progress, [0, 1], [0.86, 1]);
   return (
-    <Tag ref={ref} data-scroll className={className} style={{ x, y, scale }} {...rest}>
+    <Tag
+      data-reveal
+      className={className}
+      style={{ originY: 1 }}
+      initial={{ opacity: 0, scale: 0.92, y: 60 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ ...spring, delay }}
+      {...rest}
+    >
       {children}
     </Tag>
   );

@@ -34,30 +34,30 @@ export default function RateChart({ mode = "spot" }) {
         <text x={today[0]} y="364" textAnchor="middle" className="rate-axis">Today</text>
         <text x="616" y="364" textAnchor="end" className="rate-axis">Later</text>
 
-        <AnimatePresence>
+        <AnimatePresence mode="wait">
           <motion.g key={mode} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             {mode === "window" && (
-              <motion.rect {...grow} transition={{ duration: 0.45, ease }} style={{ originX: 0 }} x="300" y="60" width="262" height="276" rx="18" className="rate-band" />
+              <motion.rect {...grow} transition={{ duration: 0.7, ease }} style={{ originX: 0 }} x="300" y="60" width="262" height="276" rx="18" className="rate-band" />
             )}
             {(mode === "fixed" || mode === "window") && (
-              <motion.path {...draw} transition={{ duration: 0.5, ease }} d={`M190 190H${dot[0]}`} className="rate-lock" />
+              <motion.path {...draw} transition={{ duration: 0.8, ease }} d={`M190 190H${dot[0]}`} className="rate-lock" />
             )}
             {mode === "window" &&
               [330, 408, 486].map((x, i) => (
-                <motion.circle key={x} cx={x} cy="190" r="9" className="rate-draw" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.15 + i * 0.09 }} />
+                <motion.circle key={x} cx={x} cy="190" r="9" className="rate-draw" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...spring, delay: 0.35 + i * 0.14 }} />
               ))}
             {mode === "order" && (
               <>
-                <motion.path {...draw} transition={{ duration: 0.45, ease }} d="M24 140H616" className="rate-target" />
-                <motion.path {...draw} transition={{ duration: 0.45, delay: 0.1, ease }} d="M24 276H616" className="rate-stop" />
+                <motion.path {...draw} transition={{ duration: 0.7, ease }} d="M24 140H616" className="rate-target" />
+                <motion.path {...draw} transition={{ duration: 0.7, delay: 0.15, ease }} d="M24 276H616" className="rate-stop" />
                 <text x="616" y="128" textAnchor="end" className="rate-label">Your target</text>
                 <text x="24" y="304" className="rate-label">Your stop loss</text>
               </>
             )}
             {mode === "option" && (
               <>
-                <motion.rect {...grow} transition={{ duration: 0.45, ease }} style={{ originX: 0 }} x="190" y="60" width="426" height="148" rx="18" className="rate-band" />
-                <motion.path {...draw} transition={{ duration: 0.5, ease }} d="M190 208H616" className="rate-lock" />
+                <motion.rect {...grow} transition={{ duration: 0.7, ease }} style={{ originX: 0 }} x="190" y="60" width="426" height="148" rx="18" className="rate-band" />
+                <motion.path {...draw} transition={{ duration: 0.8, ease }} d="M190 208H616" className="rate-lock" />
                 <text x="600" y="92" textAnchor="end" className="rate-label">Free to use a better rate</text>
               </>
             )}
@@ -65,7 +65,7 @@ export default function RateChart({ mode = "spot" }) {
         </AnimatePresence>
 
         <motion.path d={line} className="rate-line" initial={{ pathLength: 0 }} animate={{ pathLength: inView ? 1 : 0 }} transition={{ duration: 1.6, ease: "easeInOut" }} />
-        <motion.g initial={false} animate={{ x: dot[0], y: dot[1] }} transition={{ type: "spring", stiffness: 170, damping: 19 }}>
+        <motion.g initial={false} animate={{ x: dot[0], y: dot[1] }} transition={{ type: "spring", stiffness: 110, damping: 15 }}>
           <circle r="24" className="rate-halo" />
           <circle r="11" className="rate-dot" />
         </motion.g>

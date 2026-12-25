@@ -3,16 +3,14 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import Art from "./Art";
 import Icon from "./icons";
-import { Words, useSmoothScroll } from "./motion";
+import { Words } from "./motion";
 import { groups, servicesIn } from "../data/services";
 
 function Panel({ group, index }) {
   const ref = useRef(null);
   // Each panel sticks, then eases back a little while the next one covers it.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
-  const arriving = useSmoothScroll(ref, ["start end", "start 0.1"]);
-  const artY = useTransform(arriving, [0, 1], [170, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
   return (
     <div className="stack-slot" ref={ref} style={{ "--n": index }}>
       <motion.article className={`stack-panel tone-${group.tone}`} data-scroll style={{ scale }}>
@@ -25,7 +23,7 @@ function Panel({ group, index }) {
             ))}
           </ul>
         </div>
-        <motion.div className="stack-art" data-scroll style={{ y: artY }}><Art name={group.art} /></motion.div>
+        <Art name={group.art} />
       </motion.article>
     </div>
   );

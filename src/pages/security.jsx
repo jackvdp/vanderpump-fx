@@ -24,7 +24,7 @@ export default function Security() {
       <section className="wrap section">
         <ul className="numbers">
           {facts.map(([title, text, tone], i) => (
-            <Block as="li" key={title} className={`step tone-${tone}`} lag={i}><h2>{title}</h2><p>{text}</p></Block>
+            <Block as="li" key={title} className={`step tone-${tone}`} delay={i * 0.1}><h2>{title}</h2><p>{text}</p></Block>
           ))}
         </ul>
       </section>
@@ -37,7 +37,7 @@ export default function Security() {
             ))}
           </ul>
         </div>
-        <Block className="note tone-blush" from="right">
+        <Block className="note tone-blush">
           <h2>What safeguarding means</h2>
           <p>Safeguarding isn’t the same as deposit protection. Payment accounts aren’t covered by the Financial Services Compensation Scheme.</p>
           <p>You can check any firm’s status on the <a href="https://register.fca.org.uk/" target="_blank" rel="noopener noreferrer">FCA Register</a>.</p>
