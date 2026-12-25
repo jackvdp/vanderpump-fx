@@ -1,17 +1,28 @@
-# Vanderpump FX Website
+# Vanderpump FX website
 
-This is a website for a foreign exchange brokerage, built with Next.js. The live page can be seen at https://vanderpumpfx.vercel.app.
+The marketing site for Vanderpump FX, a foreign exchange brokerage. Built with Next.js (Pages Router), plain CSS and [Motion](https://motion.dev) for animation. The live site is at https://www.vanderpumpfx.com.
 
-## Getting Started
+## Running it
 
-To run the website locally, you can use the following commands:
+Needs Node 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-This will start the development server at http://localhost:3000, where you can view the website in your browser.
+## Where things are
+
+| To change | Look in |
+| --- | --- |
+| Services, their pages, the menu and the footer links | `src/data/services.js` |
+| Industries | `src/data/industries.js` |
+| Navigation, account link, quote currencies | `src/data/site.js` |
+| Testimonials, clients, contact details | `src/data/sections/` |
+| Colours, type, buttons | `src/styles/base.css` |
+| Shared animations | `src/components/motion.jsx` |
+| Regulatory wording | `src/components/Footer.jsx`, `src/pages/security.jsx` |
+
+Animations respect the visitor's reduced motion setting, and pages stay readable without JavaScript.

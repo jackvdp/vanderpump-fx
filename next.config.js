@@ -1,15 +1,8 @@
-const path = require("path");
-
+/** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
-  sassOptions: {
-    includePaths: [path.join(__dirname, "css")],
-  },
   trailingSlash: true,
-  devIndicators: {
-    buildActivity: false,
-  },
-  eslint: {
-    ignoreDuringBuilds: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
   },
 };

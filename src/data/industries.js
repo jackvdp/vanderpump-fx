@@ -1,0 +1,58 @@
+export const industries = [
+  {
+    id: "travel",
+    name: "Travel and tour operators",
+    tone: "blue",
+    text: "Pay hotels, guides and carriers in their own currency, and fix the rate when you publish your prices.",
+    services: ["forward-contracts", "international-payments", "expense-cards"],
+  },
+  {
+    id: "education",
+    name: "Schools and education",
+    tone: "blush",
+    text: "Cards for trips and departments with a clear trail for governors, plus simple overseas payments.",
+    services: ["expense-cards", "spend-management", "international-payments"],
+  },
+  {
+    id: "accountancy",
+    name: "Accountancy firms",
+    tone: "mist",
+    text: "Run payments and expenses for several entities from one login, with data that lands in the ledger.",
+    services: ["integrations", "mass-payments", "multi-currency-accounts"],
+  },
+  {
+    id: "trading",
+    name: "CFDs and trading platforms",
+    tone: "pink",
+    text: "Collect client money in many currencies and send withdrawals quickly, without adding headcount.",
+    services: ["multi-currency-accounts", "mass-payments", "usdc-off-ramp"],
+  },
+  {
+    id: "igaming",
+    name: "iGaming",
+    tone: "blue",
+    text: "Handle deposits and payouts across borders at volume, with checks built into the flow.",
+    services: ["mass-payments", "embedded-payments", "multi-currency-accounts"],
+  },
+  {
+    id: "digital-assets",
+    name: "Digital asset firms",
+    tone: "blush",
+    text: "Move between USDC and dollars and keep operating accounts in the currencies you need.",
+    services: ["usdc-off-ramp", "multi-currency-accounts", "api"],
+  },
+  {
+    id: "neobanks",
+    name: "Neobanks and fintechs",
+    tone: "pink",
+    text: "Launch accounts and cards under your own name on infrastructure that’s already licensed.",
+    services: ["white-label", "card-issuing", "embedded-accounts"],
+  },
+  {
+    id: "property",
+    name: "Property, jewellery and utilities",
+    tone: "mist",
+    text: "High-value, time-sensitive payments, handled by a trader who takes the time to learn your business.",
+    services: ["forward-contracts", "spot-trades", "fx-risk-management"],
+  },
+];
