@@ -23,7 +23,7 @@ export default function Services() {
           </div>
           <ul className="tiles">
             {servicesIn(group.id).map((s, i) => (
-              <Block as="li" key={s.slug} delay={(i % 3) * 0.07}>
+              <Block as="li" key={s.slug} lag={i % 3}>
                 <Link href={`/services/${s.slug}/`} className={`tile tone-${group.tone}`}>
                   <h3>{s.name}</h3>
                   <p>{s.lead}</p>

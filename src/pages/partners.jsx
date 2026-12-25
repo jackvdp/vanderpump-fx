@@ -26,7 +26,7 @@ export default function Partners() {
       <section className="wrap section">
         <ul className="numbers">
           {points.map(([title, text, tone], i) => (
-            <Block as="li" key={title} className={`step tone-${tone}`} delay={i * 0.1}><h2>{title}</h2><p>{text}</p></Block>
+            <Block as="li" key={title} className={`step tone-${tone}`} lag={i}><h2>{title}</h2><p>{text}</p></Block>
           ))}
         </ul>
       </section>
@@ -34,7 +34,7 @@ export default function Partners() {
         <div className="section-head"><Words text="Three ways to work with us" /></div>
         <ul className="points count-3">
           {kinds.map(([title, text], i) => (
-            <Block as="li" key={title} delay={i * 0.08}><h3>{title}</h3><p>{text}</p></Block>
+            <Block as="li" key={title} lag={i}><h3>{title}</h3><p>{text}</p></Block>
           ))}
         </ul>
       </section>

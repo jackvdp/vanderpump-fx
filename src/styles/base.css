@@ -43,7 +43,7 @@ p { text-wrap: pretty; }
 .fine { font-size: 0.86rem; color: var(--soft); }
 
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
-.tone-pink :focus-visible { outline-color: var(--white); }
+.tone-pink :focus-visible, .cta :focus-visible { outline-color: var(--white); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--white); transform: translateY(-80px); }
 .skip:focus { transform: none; }
@@ -117,4 +117,5 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .words.is-waiting .word > span { transform: none; }
+  [data-reveal], [data-scroll] { transform: none !important; opacity: 1 !important; }
 }

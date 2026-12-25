@@ -15,7 +15,7 @@ export default function Header() {
   const [open, setOpen] = useState(null); // "services", "mobile" or null
   const [away, setAway] = useState(false);
   const servicesButton = useRef(null);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   // Slide out of the way when reading down, come back when scrolling up.
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -45,6 +45,8 @@ export default function Header() {
   }, [open]);
 
   return (
+    <>
+    <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
     <motion.header
       className="site-header"
       animate={{ y: away && !open ? "-110%" : "0%" }}
@@ -111,5 +113,6 @@ export default function Header() {
         )}
       </AnimatePresence>
     </motion.header>
+    </>
   );
 }

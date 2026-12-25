@@ -17,7 +17,7 @@ export default function Industries() {
       <section className="wrap section">
         <ul className="sectors">
           {industries.map((item, i) => (
-            <Block as="li" key={item.id} id={item.id} className={`sector tone-${item.tone}`} delay={(i % 2) * 0.08}>
+            <Block as="li" key={item.id} id={item.id} className={`sector tone-${item.tone}`} from={i % 2 ? "right" : "left"}>
               <h2>{item.name}</h2>
               <p>{item.text}</p>
               <ul className="chips">

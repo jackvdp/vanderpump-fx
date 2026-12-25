@@ -1,7 +1,9 @@
 /* Home hero */
 .hero-section { display: grid; gap: 12px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; min-height: min(620px, calc(100svh - 220px)); }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: clamp(36px, 5vw, 76px) clamp(22px, 4.4vw, 68px); border-radius: var(--radius-lg); }
+.hero-blocks { display: grid; transform-origin: 100% 0; }
+.hero-words { display: grid; gap: 26px; }
+.hero-copy { display: grid; align-content: center; overflow: clip; padding: clamp(36px, 5vw, 76px) clamp(22px, 4.4vw, 68px); border-radius: var(--radius-lg); }
 .hero-copy h1 { font-size: clamp(3rem, 6.9vw, 6.5rem); line-height: 0.98; letter-spacing: -0.04em; }
 .xblocks-wrap { position: relative; min-height: 380px; }
 .xblocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 12px; }
@@ -30,7 +32,8 @@
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: slide 42s linear infinite; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee.is-paused .marquee-track { animation-play-state: paused; }
-.marquee ul { display: flex; align-items: center; }
+/* Always wider than the screen, so neither the loop nor the scroll nudge shows a gap. */
+.marquee ul { display: flex; align-items: center; justify-content: space-around; min-width: calc(100vw + 320px); }
 .marquee li { padding-inline: clamp(24px, 3vw, 44px); }
 .marquee a { display: grid; place-items: center; height: 64px; }
 /* The supplied logos are white, so this turns them navy-black for the light page. */
@@ -65,11 +68,20 @@
 .rate text { fill: var(--ink); font-size: 18px; font-weight: 600; }
 .rate-tag { position: absolute; top: 0; left: 0; padding: 8px 16px; border-radius: 99px; background: var(--ink); color: var(--white); font-size: 0.95rem; font-weight: 650; }
 
+/* On larger screens the chart stays put while scrolling steps through it. */
+@media (min-width: 901px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .rate-scroll { height: calc(5 * 58vh + 700px); }
+  .rate-scroll > .rate-tabs { position: sticky; top: max(92px, calc(50vh - 345px)); }
+}
+
+.statement { font-size: clamp(1.9rem, 4.3vw, 4rem); font-weight: 700; font-stretch: 106%; letter-spacing: -0.03em; line-height: 1.12; text-wrap: pretty; }
+
 /* Stacking service panels */
 .stack { display: grid; gap: 20px; }
 .stack-slot { position: sticky; top: calc(24px + var(--n) * 14px); }
 .stack-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; min-height: 580px; border-radius: var(--radius-lg); overflow: clip; transform-origin: 50% 0; }
 .stack-copy { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: clamp(28px, 4.6vw, 72px); padding-right: 0; }
+.stack-art { display: grid; }
 .stack-copy h3 { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.04; letter-spacing: -0.03em; }
 .stack-copy > p { font-size: 1.15rem; max-width: 32em; }
 
@@ -145,11 +157,9 @@
 .quotes-nav .is-back svg { rotate: 180deg; }
 
 .cta-section { padding-top: 0; }
-.cta { position: relative; display: grid; place-items: center; min-height: 540px; padding: clamp(56px, 8vw, 110px) 24px; border-radius: var(--radius-lg); overflow: clip; text-align: center; }
+.cta { position: relative; background: var(--pink); color: var(--white); display: grid; place-items: center; min-height: 540px; padding: clamp(56px, 8vw, 110px) 24px; border-radius: var(--radius-lg); overflow: clip; text-align: center; }
 .cta-copy { position: relative; display: grid; gap: 24px; justify-items: center; max-width: 820px; }
 .cta .actions { justify-content: center; }
-.cta-block { position: absolute; left: 0; bottom: 0; width: 15%; height: 46%; border-radius: 0 var(--radius-lg) 0 0; }
-.cta-block.is-right { left: auto; right: 0; bottom: auto; top: 0; border-radius: 0 0 0 var(--radius-lg); }
 
 /* Service pages */
 .group-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 36px; }
@@ -226,7 +236,6 @@
   .step { min-height: 220px; }
   .points > li, .tile { min-height: 0; }
   .tiles > li:nth-child(n) { grid-column: 1 / -1; }
-  .cta-block { height: 16%; width: 22%; }
   .quotes-body { min-height: 380px; align-items: start; }
 }
 @media (max-width: 560px) {
